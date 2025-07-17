@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon</title>
+</head>
+<body>
+
+    <button onclick="comparePrice(basketball, tshirt)">
+        Comparice Price
+    </button>
+
+    <button onclick="isSameProduct(basketball, basketball)">
+        Compare Products
+    </button>
+    <script>
+
+        //product basketball
+        const basketball = {
+            name: 'Basketball',
+            price: 2095,
+        };
+
+        const tshirt = {
+            name: 'Black Tshirt',
+            price: 2696
+        };
+
+        //output object
+        console.log(basketball);
+
+        //update the price property of the object basketball
+        basketball.price += 600;
+
+        //output updated price
+        console.log(basketball);
+
+        basketball['delivery-time'] = '3 days';
+
+        console.log(basketball);
+
+
+        function comparePrice(product1, product2) {
+            if (product1.price > product2.price) {
+                alert(`${product1.name} is expensive than ${product2.name}.`);
+                return console.log(product1);
+            } else if (product1.price < product2.price) {
+                alert(`${product2.name} is expensive than ${product1.name}.`);
+                return console.log(product2);
+            } else {
+                alert(`${product1.name} and ${product2.name} is the same price`);
+                return console.log(`${product1.name} and ${product2.name} is the same price`);
+            }
+        }
+
+        function isSameProduct(product1, product2) {
+            if (product1.name === product2.name && product1.price === product2.price) {
+                alert(`${product1.name} and ${product2.name} is the same product`);
+                
+                return true;
+            } else {
+
+                alert(`${product1.name} and ${product2.name} is not the same product`);
+
+                return false;
+            }
+        }
+
+    </script>
+</body>
+</html>

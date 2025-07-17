@@ -1,0 +1,35 @@
+body {
+      font-family: Arial;
+    }
+
+    button {
+      margin-right: 10px;
+    }
+
+    .amazon-button {
+      background-color: rgb(255, 216, 20);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .request-uber-button {
+      background-color: black;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .schedule-uber-button {
+      background-color: rgb(230, 230, 230);
+      color: black;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }

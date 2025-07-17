@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant</title>
+</head>
+<body>
+  
+  <script>
+    let coffeePrice = 5;
+    let bagelPrice = 3;
+    let soupPrice = 9;
+
+    //calculations
+    const cost = coffeePrice + (bagelPrice * 2) + soupPrice;
+    const tax = 0.1;
+    const minusTax = (cost * tax);
+    const totalCost = cost - minusTax;
+
+    //display messagess in the console
+    console.log(`Cost of food $${cost}`);
+    console.log(`Tax (10%): $${minusTax} `);
+    console.log(`Total cost: $${totalCost}`);
+
+
+  </script>
+</body>
+</html>

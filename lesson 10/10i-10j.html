@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adding localStorage in Calculator</title>
+  <link rel="stylesheet" href="styles/10i-10j.css">
+</head>
+<body>
+  
+  <p class="js-calculation calculation">
+
+  </p>
+
+  <p>
+    <button onclick="
+      updateCalculation(1);
+    " class="number-button">
+      1
+    </button>
+    
+    <button onclick="
+      updateCalculation(2);
+    " class="number-button">
+      2
+    </button>
+    
+    <button onclick="
+      // calculation += 3;
+      // console.log(calculation); 
+
+      updateCalculation(3);
+    " class="number-button">
+      3
+    </button>
+    
+    <button onclick="
+      // calculation += ' + ';
+      // console.log(calculation);
+      
+      updateCalculation(' + ');
+    " class="operation-button">
+      +
+    </button>
+  </p>
+
+  <p>
+    <button onclick="
+      // calculation += 4;
+      // console.log(calculation); 
+
+      updateCalculation(4);
+    " class="number-button">
+      4
+    </button>
+    
+    <button onclick="
+      // calculation += 5;
+      // console.log(calculation); 
+
+      updateCalculation(5);
+    " class="number-button">
+      5
+    </button>
+    
+    <button onclick="
+      // calculation += 6;
+      // console.log(calculation); 
+
+      updateCalculation(6);
+    " class="number-button">
+      6
+    </button>
+    
+    <button onclick="
+      // calculation += ' - ';
+      // console.log(calculation); 
+
+      updateCalculation(' - ');
+    " class="operation-button">
+      -
+    </button>
+  </p>
+
+  <p>
+    <button onclick="
+      // calculation += 7;
+      // console.log(calculation); 
+
+      updateCalculation(7);
+    " class="number-button">
+      7
+    </button>
+    
+    <button onclick="
+      // calculation += 8;
+      // console.log(calculation); 
+
+      updateCalculation(8);
+    " class="number-button">
+      8
+    </button>
+    
+    <button onclick="
+      // calculation += 9;
+      // console.log(calculation); 
+
+      updateCalculation(9);
+    " class="number-button">
+      9
+    </button>
+    
+    <button onclick="
+      // calculation += ' * ';
+      // console.log(calculation); 
+
+      updateCalculation(' * ');
+    " class="operation-button">
+      *
+    </button>
+  </p>
+
+  <p>
+    <button onclick="
+      // calculation += 0;
+      // console.log(calculation); 
+
+      updateCalculation(0);
+    " class="number-button">
+      0
+    </button>
+    
+    <button onclick="
+      // calculation += '.';
+      // console.log(calculation); 
+
+      updateCalculation('.');
+    " class="number-button">
+      .
+    </button>
+    
+    <button onclick="
+      // calculation = eval(calculation);
+      // console.log(calculation);
+
+      updateCalculation(eval(calculation), 'eval');
+    " class="number-button">
+      =
+    </button>
+    
+    <button onclick="
+      // calculation += ' / ';
+      // console.log(calculation); 
+
+      updateCalculation(' / ');
+    " class="operation-button">
+      /
+    </button>
+  </p>
+  
+  <button onclick="
+    calculation = '';
+    localStorage.removeItem('calculation');
+    
+    // instead of displaying in the console
+    // console.log('Cleared');
+
+    // display in the page
+    pTagElement.innerHTML = 'Calculation Cleared';
+  " class="clear-button">
+    Clear
+  </button>
+
+  <script src="scripts/10i-10.js">
+    
+  </script>
+</body>
+</html>

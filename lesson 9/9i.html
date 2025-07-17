@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>
+      Cart Quantity
+    </title>
+  </head>
+
+<body>
+
+  <button onclick="
+    // console.log(`Cart Quantity: ${cartQuantity}`)
+    
+    const textElement = document.querySelector('.js-cartQuantity-output');
+   
+    if (textElement.innerText === `Cart Quantity: ${cartQuantity}`) {
+      textElement.innerHTML = '';
+    } else {
+      textElement.innerHTML = `Cart Quantity: ${cartQuantity}`;
+    }
+  ">
+    Show Quantity
+  </button>
+
+  <button onclick="
+
+    updateQuantity(1, 'plus');
+
+  ">
+    Add to Cart
+  </button>
+
+  <button onclick="
+
+    updateQuantity(2, 'plus');
+
+  ">
+    +2
+  </button>
+
+  <button onclick="
+
+    updateQuantity(3, 'plus');
+
+  ">
+    +3
+  </button>
+
+  <button onclick="
+
+    updateQuantity(4, 'plus');
+
+  ">
+    +4
+  </button>
+
+  <button onclick="
+
+    updateQuantity(5, 'plus');
+
+  ">
+    +5
+  </button>
+
+  <button onclick="
+
+    updateQuantity(1, 'minus');
+
+  ">
+    Remove from Cart
+  </button>
+
+  <button onclick = "
+
+    updateQuantity(2, 'minus');
+
+  ">
+    -2
+  </button>
+
+  <button onclick = "
+
+    updateQuantity(3, 'minus');
+
+  ">
+    -3
+  </button>
+
+  <button onclick="
+    cartQuantity = 0;
+
+    // instead of displaying in the console itself
+    // console.log('Cart Quantity Reset');
+    // console.log(`Cart Quantity: ${cartQuantity}`);
+
+    // reset score
+    localStorage.removeItem('cartQuantity');
+
+    // we can display it in the page
+    document.querySelector('.js-cartQuantity-output')
+      .innerHTML = `Cart Quantity: ${cartQuantity}`;
+  ">
+    Reset Cart
+  </button>
+
+  <p class="js-cartQuantity-output">
+
+  </p>
+
+  <script>
+    let cartQuantity = JSON.parse(localStorage.getItem('cartQuantity')) || 0;
+    const maxQuantity = 10;
+
+    // set the cartQuantity
+    document.querySelector('.js-cartQuantity-output')
+      .innerHTML = `Cart Quantity: ${cartQuantity}`;
+
+    function updateQuantity (number, operation) {
+
+      if (operation === 'minus') {
+
+        if (((cartQuantity - number) >= 0)) {
+          cartQuantity -= number; 
+
+          // instead of displaying in the console
+          // console.log(`Cart Quantity: ${cartQuantity}`);
+
+          // we can display it in the page itself
+          document.querySelector('.js-cartQuantity-output')
+            .innerHTML = `Cart Quantity: ${cartQuantity}`;
+
+          // save cartQuantity JSON into the localStorage
+          localStorage.setItem('cartQuantity', JSON.stringify(cartQuantity));
+
+        } else {
+          alert('Not enough items in the cart!');
+          return;
+        }
+
+      } else if (operation === 'plus') {
+
+        if (((cartQuantity + number) <= 10)) {
+          cartQuantity += number; 
+
+          // instead of displaying the quantity in the console
+          // console.log(`Cart Quantity: ${cartQuantity}`);
+
+          // we can display it in the page itself
+          document.querySelector('.js-cartQuantity-output')
+            .innerHTML = `Cart Quantity: ${cartQuantity}`;
+
+          // save cartQuantity JSON into the localStorage
+          localStorage.setItem('cartQuantity', JSON.parse(cartQuantity));
+
+        } else {
+          alert('The cart is full');
+          return;
+        }
+
+      }
+
+      return cartQuantity;
+    }
+  </script>       
+</body>
+</html>

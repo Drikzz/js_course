@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM</title>
+</head>
+<body>
+  <button>9a</button>
+
+  <button onclick="
+    changeText();
+  " class="js-9b-button">9b</button>
+  <script>
+    console.log(document.querySelector('button'));
+
+    function changeText(){
+      if (document.querySelector('.js-9b-button').innerText === '9b') {
+        document.querySelector('.js-9b-button')
+          .innerText = '9b Done!';
+      } else {
+        document.querySelector('.js-9b-button')
+          .innerText = '9b';
+      }
+    }
+  </script>
+</body>
+</html>

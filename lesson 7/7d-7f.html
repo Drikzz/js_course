@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covert Temperature</title>
+</head>
+<body>
+  <script>
+    function convertToFahrenheit(celsius) {
+      const celsiusParam = celsius;
+
+      const convertToFahrenheit = (celsiusParam * 9 / 5) + 32;
+      
+      return convertToFahrenheit;
+    }
+    
+    function convertToCelsius(fahrenheit) {
+      const fahrenheitParam = fahrenheit;
+
+      const convertToCelsius = (fahrenheitParam - 32) * 5 / 9;
+      
+      return convertToCelsius;
+    }
+    
+    function convertTemperature(number, unit) {
+      if (unit === 'C') {
+          return `${convertToFahrenheit(number)}F`;
+      } else if (unit === 'F') {
+          return `${convertToCelsius(number)}C`;
+      }
+    }
+
+    console.log(convertToFahrenheit(25));
+    console.log(convertToCelsius(77));
+    console.log(convertTemperature(25, 'C'));
+    console.log(convertTemperature(86, 'F'));
+  </script>
+</body>
+</html>

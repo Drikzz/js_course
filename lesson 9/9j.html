@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adding localStorage in Calculator</title>
+</head>
+<body>
+  
+  <p class="js-calculation">
+
+  </p>
+
+  <p>
+    <button onclick="
+      updateCalculation(1);
+    ">
+      1
+    </button>
+    
+    <button onclick="
+      updateCalculation(2);
+    ">
+      2
+    </button>
+    
+    <button onclick="
+      // calculation += 3;
+      // console.log(calculation); 
+
+      updateCalculation(3);
+    ">
+      3
+    </button>
+    
+    <button onclick="
+      // calculation += ' + ';
+      // console.log(calculation);
+      
+      updateCalculation(' + ');
+    ">
+      +
+    </button>
+  </p>
+
+  <p>
+    <button onclick="
+      // calculation += 4;
+      // console.log(calculation); 
+
+      updateCalculation(4);
+    ">
+      4
+    </button>
+    
+    <button onclick="
+      // calculation += 5;
+      // console.log(calculation); 
+
+      updateCalculation(5);
+    ">
+      5
+    </button>
+    
+    <button onclick="
+      // calculation += 6;
+      // console.log(calculation); 
+
+      updateCalculation(6);
+    ">
+      6
+    </button>
+    
+    <button onclick="
+      // calculation += ' - ';
+      // console.log(calculation); 
+
+      updateCalculation(' - ');
+    ">
+      -
+    </button>
+  </p>
+
+  <p>
+    <button onclick="
+      // calculation += 7;
+      // console.log(calculation); 
+
+      updateCalculation(7);
+    ">
+      7
+    </button>
+    
+    <button onclick="
+      // calculation += 8;
+      // console.log(calculation); 
+
+      updateCalculation(8);
+    ">
+      8
+    </button>
+    
+    <button onclick="
+      // calculation += 9;
+      // console.log(calculation); 
+
+      updateCalculation(9);
+    ">
+      9
+    </button>
+    
+    <button onclick="
+      // calculation += ' * ';
+      // console.log(calculation); 
+
+      updateCalculation(' * ');
+    ">
+      *
+    </button>
+  </p>
+
+  <p>
+    <button onclick="
+      // calculation += 0;
+      // console.log(calculation); 
+
+      updateCalculation(0);
+    ">
+      0
+    </button>
+    
+    <button onclick="
+      // calculation += '.';
+      // console.log(calculation); 
+
+      updateCalculation('.');
+    ">
+      .
+    </button>
+    
+    <button onclick="
+      // calculation = eval(calculation);
+      // console.log(calculation);
+
+      updateCalculation(eval(calculation), 'eval');
+    ">
+      =
+    </button>
+    
+    <button onclick="
+      // calculation += ' / ';
+      // console.log(calculation); 
+
+      updateCalculation(' / ');
+    ">
+      /
+    </button>
+  </p>
+  
+  <button onclick="
+    calculation = '';
+    localStorage.removeItem('calculation');
+    
+    // instead of displaying in the console
+    // console.log('Cleared');
+
+    // display in the page
+    pTagElement.innerHTML = 'Calculation Cleared';
+  ">
+    Clear
+  </button>
+
+  <script>
+    let calculation = localStorage.getItem('calculation') || '';
+ 
+    const pTagElement = document.querySelector('.js-calculation');
+
+    calculation ? pTagElement.innerHTML = `${calculation}` : pTagElement.innerHTML = 'Calculation Empty';; 
+    
+    function updateCalculation (entry, method = '') {
+
+      if (method === 'eval') {
+        calculation = eval(calculation);
+
+        // instead of displaying in the console
+        // console.log(`Answer: ${calculation}`);
+
+        // we'll display it in the web page itself
+        pTagElement.innerHTML = `${calculation}`; 
+
+        // reset the calculation entry
+        calculation = '';
+
+        // remove the calculation in the localStorage
+        localStorage.removeItem('calculation');
+      } else {
+        calculation += entry;
+        
+        // save calculation in the localStorage
+        localStorage.setItem('calculation', calculation)
+        
+        // instead of displaying in the console
+        // console.log(calculation);
+
+        // we'll display it in the web page itself
+        pTagElement.innerHTML = `${calculation}`;
+      }
+
+      return calculation;
+    }
+  </script>
+</body>
+</html>
