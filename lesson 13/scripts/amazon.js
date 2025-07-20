@@ -60,8 +60,7 @@ products.forEach((product) => {
 document.querySelector('.js-products-grid')
   .innerHTML = productsHTML;
 
-let flag = false;
-let id;
+const addedMessageTimeouts = {};
 
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
@@ -78,26 +77,41 @@ document.querySelectorAll('.js-add-to-cart')
 
       addedToCart.classList.add(`added-to-cart-active`);
 
-      //13m
-      if (!flag) {
-
-        //13l
-        // remove the class after 2 seconds
-        id = setTimeout(() => {
-          addedToCart.classList.remove('added-to-cart-active');
-        }, 2000);
-        
-        flag = true;
-
-      } else if (flag) {
-        clearTimeout(id);
-
-        setTimeout(() => {
-          addedToCart.classList.remove('added-to-cart-active');
-        }, 2000);
-        
-        flag = false;
+      // Check if there's a previous timeout for this
+      // product. If there is, we should stop it.
+      const previousTimeoutId = addedMessageTimeouts[productId];
+      if (previousTimeoutId) {
+        clearTimeout(previousTimeoutId);
       }
+      
+      const timeoutId = setTimeout(() => {
+        addedToCart.classList.remove('added-to-cart-active');
+      }, 2000);
+
+      addedMessageTimeouts[productId] = timeoutId;
+
+      console.log(timeoutId);
+      console.log(addedMessageTimeouts);
+      //13m my solution
+      // if (!flag) {
+
+      //   //13l
+      //   // remove the class after 2 seconds
+      //   id = setTimeout(() => {
+      //     addedToCart.classList.remove('added-to-cart-active');
+      //   }, 2000);
+        
+      //   flag = true;
+
+      // } else if (flag) {
+      //   clearTimeout(id);
+
+      //   setTimeout(() => {
+      //     addedToCart.classList.remove('added-to-cart-active');
+      //   }, 2000);
+        
+      //   flag = false;
+      // }
 
       // to get matching item
       let matchingItem;
